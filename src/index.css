@@ -721,7 +721,10 @@ nav a:focus-visible {
 }
 
 /* ---------- OÙ DORMIR (HÉBERGEMENT) ---------- */
-.stay-page { padding-top: clamp(2.5rem, 6vw, 4rem); }
+.stay-hero { padding-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+.stay-leaf { font-size: 1.6rem; color: var(--olive); opacity: 0.85; margin-bottom: 1rem; }
+.stay-hero .section-title { margin-bottom: 0; }
+.stay-hero .divider { color: var(--olive); margin: 1.4rem auto 1.6rem; }
 .stay-wrap { max-width: 1040px; }
 
 .stay-facts {
@@ -740,22 +743,33 @@ nav a:focus-visible {
   color: var(--olive-dk);
 }
 
-.stay-onsite {
-  margin-top: 3rem;
-  background: var(--olive);
-  color: var(--cream);
-  padding: clamp(1.6rem, 5vw, 2.4rem);
-}
-.stay-onsite .eyebrow { color: var(--beige); }
-.stay-onsite h2 { font-size: clamp(1.7rem, 4.5vw, 2.2rem); margin: 0.3rem 0 0.6rem; }
-.stay-onsite p { max-width: 720px; }
-.stay-onsite .stay-price { color: var(--cream); margin-top: 0.5rem; }
-.stay-onsite-contact { margin-top: 0.8rem; font-size: 0.95rem; opacity: 0.92; }
+/* Each category is a full-width band, alternating cream and paper like the landing page */
+.stay-category { padding: clamp(3rem, 7vw, 5rem) 1.5rem; }
+.stay-category:nth-of-type(even) { background: var(--cream); }
+.stay-category:nth-of-type(odd) { background: var(--paper); }
 
-/* Nested <section>s inherit the big landing-page section padding — reset it */
-.stay-category { padding: 0; margin-top: clamp(3rem, 7vw, 4.5rem); }
-.stay-category h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--charcoal); }
-.stay-intro { color: var(--olive-dk); margin-bottom: 1.2rem; }
+.stay-cat-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 3vw, 1.8rem);
+  margin-bottom: 1.8rem;
+}
+.stay-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 4.6rem);
+  line-height: 0.9;
+  color: var(--sage);
+  min-width: 1.6ch;
+  padding-right: clamp(1rem, 3vw, 1.8rem);
+  border-right: 1px solid var(--beige);
+}
+.stay-cat-head .eyebrow { margin-bottom: 0.2rem; }
+.stay-category h2 {
+  font-size: clamp(2rem, 5.5vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--charcoal);
+}
+.stay-intro { color: var(--olive-dk); margin-top: 0.5rem; max-width: 640px; }
 
 .stay-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .stay-table th {
@@ -770,7 +784,7 @@ nav a:focus-visible {
   white-space: nowrap;
 }
 .stay-table td {
-  padding: 1rem 0.9rem 1rem 0;
+  padding: 1.2rem 0.9rem 1.2rem 0;
   border-bottom: 1px solid var(--beige);
   vertical-align: top;
 }
@@ -790,14 +804,12 @@ nav a:focus-visible {
   color: var(--olive);
 }
 .stay-note { display: block; font-size: 0.95rem; line-height: 1.5; margin-top: 0.25rem; }
-.stay-price { color: var(--olive-dk); font-weight: 500; }
+.stay-price { color: var(--olive-dk); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; font-variant-numeric: lining-nums; }
 .stay-contact a { display: block; text-underline-offset: 3px; }
-.stay-contact a:hover, .stay-onsite a:hover { opacity: 0.75; }
+.stay-contact a:hover { opacity: 0.75; }
 
+.stay-notes { padding: clamp(2.5rem, 6vw, 3.5rem) 1.5rem; }
 .stay-footnotes {
-  margin-top: 3rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--beige);
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--olive-dk);
@@ -813,7 +825,8 @@ nav a:focus-visible {
 .text-link:hover { color: var(--olive-dk); }
 .rsvp-card .next-step { margin-top: 1.6rem; font-size: 1rem; }
 
-.stay-page a:focus-visible,
+.stay-hero a:focus-visible,
+.stay-category a:focus-visible,
 .text-link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
